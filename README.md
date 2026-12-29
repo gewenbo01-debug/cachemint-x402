@@ -1,6 +1,8 @@
 # CacheMint x402 · Prompt-Prefix Canonicalizer & Agent Loop Breaker
 
 [![MCP Connector](https://glama.ai/mcp/connectors/io.github.gewenbo01-debug/cachemint-x402/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.gewenbo01-debug/cachemint-x402)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-gewenbo01-debug-cachemint-x402-692b0d48/badge.svg)](https://www.tensorblock.co/mcp/servers/github-gewenbo01-debug-cachemint-x402-692b0d48)
+
 
 Stop burning **90% Anthropic**, **50%–75% OpenAI**, and **98% DeepSeek** prompt-cache savings on timestamps, UUIDs, and unsorted `tools[]` arrays—and trip runaway agent tool loops before they burn budgets or execute repeated destructive actions.
 
