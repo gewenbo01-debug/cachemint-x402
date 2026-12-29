@@ -426,7 +426,12 @@ export async function routeRequest(req, res) {
         });
       }
       if (req.method === "POST") {
-        const rpc = await readJsonBody(req);
+        let rpc;
+        try {
+          rpc = await readJsonBody(req);
+        } catch {
+          return sendJson(req, res, 400, { jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } });
+        }
         const reply = await handleMcpRequest(rpc, { baseUrl, headers: req.headers });
         if (reply === null) {
           res.writeHead(204, corsHeaders());

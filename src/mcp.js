@@ -131,6 +131,10 @@ async function runWithOptionalX402({ headers, baseUrl, pathname, amountAtomic, d
   };
 }
 
+const SUPPORTED_PROTOCOL_VERSIONS = ["2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
+const SERVER_INSTRUCTIONS =
+  "Use get_cachemint_health, audit_prompt_cache, canonicalize_prompt_prefix, and check_agent_loop_trace to catch prompt-cache misses and runaway agent loops. Free sample inputs work anonymously; paid x402 verification headers settle via Base USDC.";
+
 export async function handleMcpRequest(rpc, { baseUrl = CANONICAL_URL, headers = {} } = {}) {
   if (!rpc || typeof rpc !== "object") {
     return jsonRpcError(null, -32600, "Invalid JSON-RPC request");
@@ -143,10 +147,13 @@ export async function handleMcpRequest(rpc, { baseUrl = CANONICAL_URL, headers =
   }
 
   if (method === "initialize") {
+    const requested = typeof params?.protocolVersion === "string" ? params.protocolVersion.trim() : "";
+    const negotiated = SUPPORTED_PROTOCOL_VERSIONS.includes(requested) ? requested : SUPPORTED_PROTOCOL_VERSIONS[0];
     return jsonRpcResult(id, {
-      protocolVersion: "2024-11-05",
-      capabilities: { tools: {} },
-      serverInfo: { name: SERVICE_ID, version: SERVICE_VERSION },
+      protocolVersion: negotiated,
+      capabilities: { tools: { listChanged: false } },
+      serverInfo: { name: SERVICE_ID, title: SERVICE_NAME, version: SERVICE_VERSION },
+      instructions: SERVER_INSTRUCTIONS,
     });
   }
 
