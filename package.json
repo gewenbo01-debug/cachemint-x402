@@ -1,0 +1,30 @@
+{
+  "name": "cachemint-x402",
+  "version": "1.0.0",
+  "description": "Deterministic LLM prompt-prefix canonicalizer, Anthropic 90% / DeepSeek 98% cache-hit auditor, runaway agent loop circuit breaker & 10-rule CI gate via x402 ($0.002 Base USDC), Streamable HTTP MCP & CLI.",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "cachemint-x402": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/verify.mjs"
+  },
+  "keywords": [
+    "prompt-caching",
+    "anthropic-cache",
+    "openai-prompt-cache",
+    "agent-loop-breaker",
+    "llm-cost-optimization",
+    "ai-agent-tools",
+    "mcp",
+    "x402",
+    "base-usdc"
+  ],
+  "author": "GeWenbo (gewenbo.eth)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
